@@ -79,7 +79,7 @@ class createdbController extends Controller
 
     public function createdDB(Request $request ){
         // dd([$request->query('dbname'),$request->query('company_id')]);
-        dd($request);
+        // dd($request);
 
         $userId= Auth::user()->id;
         $location='database';
