@@ -42,6 +42,7 @@ class createdbController extends Controller
             $dbname = $finddata->db_name;
 
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
+                dd($company_id);
 
                 if($company_id === ''){
                     // Register connection dynamically
