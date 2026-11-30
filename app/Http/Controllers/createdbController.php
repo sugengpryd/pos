@@ -43,8 +43,6 @@ class createdbController extends Controller
 
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
 
-                // dd($company_id);
-
                 if(is_null($company_id)){
                     // Register connection dynamically
                 $path = database_path($dbname .'.sqlite');
