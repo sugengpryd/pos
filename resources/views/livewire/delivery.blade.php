@@ -28,11 +28,10 @@
     <div class="w-full max-w-[full] top-0 h-[full] mx-auto mt-2 p-4 justify-start bg-slate-600">
         <div class="w-full flex flex-row h-[600px] pb-8 bg-white overflow-auto">
             <div class=" w-full flex-col h-screen justify-start items-center ">
-                <table class="w-full h-full flex-col border-collapse bg-white">
+                <table class="w-full flex-col border-collapse bg-white">
                     <thead class="bg-gray-400 text-white z-50 sticky top-0">
                         <tr>
                             <th class="sticky p-2 w-14">id</th>
-                            <th></th>
                             <th class="sticky p-2 w-14">Batch Id</th>
                             <th class="sticky p-2 w-14">From</th>
                             <th class="sticky p-2 w-14">Alamat</th>

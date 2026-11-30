@@ -281,6 +281,7 @@ class createdbController extends Controller
             'size'=>$Dbcreated->size,
             'path'=>$Dbcreated->path,
             'flaq'=>$Dbcreated->flaq,
+            'created_at' => now(),
 
         ]);
 
