@@ -327,6 +327,7 @@ class createdbController extends Controller
      */
     public function updateDB($value)
     {
+        // dd($value);
         $userId= Auth::user()->id;
         $dbname =trim($value);
         $path = database_path($dbname .'.sqlite');
