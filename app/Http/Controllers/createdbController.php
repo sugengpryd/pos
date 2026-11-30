@@ -42,6 +42,7 @@ class createdbController extends Controller
             $dbname = $finddata->db_name;
 
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
+
                 if($company_id === ''){
                     // Register connection dynamically
                 $path = database_path($dbname .'.sqlite');
@@ -77,7 +78,7 @@ class createdbController extends Controller
 
     public function createdDB(Request $request ){
         // dd([$request->query('dbname'),$request->query('company_id')]);
-        // dd($request);
+        dd($request);
 
         $userId= Auth::user()->id;
         $location='database';
