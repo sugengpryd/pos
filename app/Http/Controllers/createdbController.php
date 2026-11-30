@@ -263,6 +263,7 @@ class createdbController extends Controller
             'flaq'=>$Dbcreated->flaq,
 
         ]);
+
         $setdefaultCompanyId = CompanyProfile::on('customer_sqlite')->UpdateOrCreate(
             [
             'userId'=>$userId],
@@ -275,14 +276,6 @@ class createdbController extends Controller
 
 
         };
-
-
-
-
-
-
-
-
 
 
     // session()->flash('message', 'User copied successfully!');
