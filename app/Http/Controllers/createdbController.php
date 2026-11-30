@@ -37,9 +37,24 @@ class createdbController extends Controller
         $finddata=Dbcreated::where('users_id',$dbid)->first();
 
         if($finddata){
+
             $status = '1';
             $dbname = $finddata->db_name;
+
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
+                if(company_id === ''){
+                    // Register connection dynamically
+                $path = database_path($dbname .'.sqlite');
+                Config::set('database.connections.customer_sqlite', [
+                'driver' => 'sqlite',
+                'database' => $path,
+                'prefix' => '',
+                'foreign_key_constraints' => true,
+                ]);
+
+                $company_id = CompanyProfile::on('customer_sqlite')->where('userId',$dbid)->value('company_id');
+
+                }
             // dd([$dbname,$company_id]);
             }else{
             $status = '0';
