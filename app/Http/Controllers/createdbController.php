@@ -68,7 +68,7 @@ class createdbController extends Controller
         $finddata=Dbcreated::where('users_id',$userId)->first();
         // dd($finddata);
 
-        if(!$finddata){
+        // if(!$finddata){
         //  $company_id =now()->format('dmY') . random_int(1000, 9999) . '.' . $userId;
         //  $Dbname = trim($company_id) . "." . trim($userId);
 
@@ -91,7 +91,7 @@ class createdbController extends Controller
 
             // dd($addcompanyId);
 
-        };
+        // };
         // dd($create);
 
         $updateUsers= User::where('id',$userId)->update([
