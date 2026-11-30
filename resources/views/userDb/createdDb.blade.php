@@ -37,6 +37,7 @@
                         'dbname' => $dbname ?? null,
                         'company_id' => $company_id ?? null,
                         'status' => $status ?? null,
+                        'finddata' => $finddata ?? null,
 
                         ])
                      }}'">

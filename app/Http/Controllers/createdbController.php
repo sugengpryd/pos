@@ -30,26 +30,30 @@ class createdbController extends Controller
      */
     public function create()
     {
-        // dd('createDB');
-        $prefix="database_";
-        // $dbid = (string) random_int(100000, 999999);
-        $dbid = Auth::user()->id;
-        // $company_id = Auth::user()->company_id;
-        // $dbname = $prefix . $company_id;
-         $company_id =now()->format('dmY') . random_int(1000, 9999) . "." . trim($dbid);
-         $dbname = $prefix . trim($company_id);
-        //master database
+        // dd('createdatabase');
+         //master database
+         $dbid = Auth::user()->id;
+
         $finddata=Dbcreated::where('users_id',$dbid)->first();
+
         if($finddata){
             $status = '1';
-        }else{
+            $dbname = $finddata->db_name;
+            $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
+            // dd([$dbname,$company_id]);
+            }else{
             $status = '0';
-        }
 
 
+            $prefix="database_";
+            // $dbid = (string) random_int(100000, 999999);
+            // $dbid = Auth::user()->id;
+            // $company_id = Auth::user()->company_id;
+            // $dbname = $prefix . $company_id;
+            $company_id =now()->format('dmY') . random_int(1000, 9999) . "." . trim($dbid);
+            $dbname = $prefix . trim($company_id);
 
-
-
+            }
 
         return view('userDb.createdDb',compact('dbname','company_id','status'));
 
@@ -58,6 +62,7 @@ class createdbController extends Controller
 
     public function createdDB(Request $request ){
         // dd([$request->query('dbname'),$request->query('company_id')]);
+        // dd($request);
 
         $userId= Auth::user()->id;
         $location='database';
@@ -68,7 +73,7 @@ class createdbController extends Controller
         $finddata=Dbcreated::where('users_id',$userId)->first();
         // dd($finddata);
 
-        // if(!$finddata){
+        //  if(!$status==='0'){
         //  $company_id =now()->format('dmY') . random_int(1000, 9999) . '.' . $userId;
         //  $Dbname = trim($company_id) . "." . trim($userId);
 
