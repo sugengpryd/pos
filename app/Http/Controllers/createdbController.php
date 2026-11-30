@@ -54,7 +54,7 @@ class createdbController extends Controller
                 ]);
 
                 $company_id = CompanyProfile::on('customer_sqlite')->where('userId',$dbid)->value('company_id');
-
+                dd($path,$company_id);
                 }
             // dd([$dbname,$company_id]);
             }else{
@@ -70,7 +70,6 @@ class createdbController extends Controller
             $dbname = $prefix . trim($company_id);
 
             }
-
         return view('userDb.createdDb',compact('dbname','company_id','status'));
 
 
@@ -78,7 +77,7 @@ class createdbController extends Controller
 
     public function createdDB(Request $request ){
         // dd([$request->query('dbname'),$request->query('company_id')]);
-        dd($request);
+        // dd($request);
 
         $userId= Auth::user()->id;
         $location='database';
@@ -103,12 +102,12 @@ class createdbController extends Controller
             ]);
             /////////////////////////////////////////////Cek constrain null
             $addcompanyId = CompanyProfile::UpdateOrCreate(
-            [
-            'userId'=>$userId],
-            [
-            'company_id'=>$company_id,
-            'created_at'=>now(),
-            ]);
+                [
+                'userId'=>$userId],
+                [
+                'company_id'=>$company_id,
+                'created_at'=>now(),
+                ]);
 
             // dd($addcompanyId);
 
