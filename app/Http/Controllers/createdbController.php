@@ -42,7 +42,7 @@ class createdbController extends Controller
             $dbname = $finddata->db_name;
 
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
-                if(company_id === ''){
+                if($company_id === ''){
                     // Register connection dynamically
                 $path = database_path($dbname .'.sqlite');
                 Config::set('database.connections.customer_sqlite', [
