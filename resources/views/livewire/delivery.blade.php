@@ -32,6 +32,7 @@
                     <thead class="bg-gray-400 text-white z-50 sticky top-0">
                         <tr>
                             <th class="sticky p-2 w-14">id</th>
+                            <th class="sticky p-2 w-14"></th>
                             <th class="sticky p-2 w-14">Batch Id</th>
                             <th class="sticky p-2 w-14">From</th>
                             <th class="sticky p-2 w-14">Alamat</th>
