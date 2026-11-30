@@ -8,6 +8,7 @@ use App\Models\Dbcreated;
 use App\Models\User;
 use App\Models\Customer;
 use App\Models\Uom;
+use App\Models\CompanyProfile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -33,8 +34,10 @@ class createdbController extends Controller
         $prefix="database_";
         // $dbid = (string) random_int(100000, 999999);
         $dbid = Auth::user()->id;
-        $company_id = Auth::user()->company_id;
-        $dbname = $prefix . $company_id;
+        // $company_id = Auth::user()->company_id;
+        // $dbname = $prefix . $company_id;
+         $company_id =now()->format('dmY') . random_int(1000, 9999) . "." . trim($dbid);
+         $dbname = $prefix . trim($company_id);
         //master database
         $finddata=Dbcreated::where('users_id',$dbid)->first();
         if($finddata){
@@ -48,22 +51,27 @@ class createdbController extends Controller
 
 
 
-        return view('userDb.createdDb',compact('dbname','status'));
+        return view('userDb.createdDb',compact('dbname','company_id','status'));
 
 
     }
 
-    public function createdDB($value){
-        // dd($value);
+    public function createdDB(Request $request ){
+        // dd([$request->query('dbname'),$request->query('company_id')]);
+
         $userId= Auth::user()->id;
         $location='database';
-        $dbname =trim($value);
+        $company_id = $request->query('company_id');
+        $dbname =trim($request->query('dbname'));
         $path = database_path($dbname .'.sqlite');
 
         $finddata=Dbcreated::where('users_id',$userId)->first();
-        // dd($path);
+        // dd($finddata);
 
-        // if(!$finddata){
+        if(!$finddata){
+        //  $company_id =now()->format('dmY') . random_int(1000, 9999) . '.' . $userId;
+        //  $Dbname = trim($company_id) . "." . trim($userId);
+
         $create = Dbcreated::UpdateOrCreate(
             ['users_id' => $userId],
             [
@@ -72,28 +80,36 @@ class createdbController extends Controller
             'flaq' =>'1',
             'update_at' => now(),
             ]);
+            /////////////////////////////////////////////Cek constrain null
+            $addcompanyId = CompanyProfile::UpdateOrCreate(
+            [
+            'userId'=>$userId],
+            [
+            'company_id'=>$company_id,
+            'created_at'=>now(),
+            ]);
 
-        // };
+            // dd($addcompanyId);
+
+        };
         // dd($create);
 
         $updateUsers= User::where('id',$userId)->update([
             'dbconnection' =>"customer_sqlite",
             'dbcreated' => "1",
+            'company_id' => $company_id,
         ]);
+        //cek company_id in profile
+        // $cekProfiles = CompanyProfile::on('customer_sqlite')->where('')
         //==========rename old table name =============================
-            $oldDbname = "database_" . $userId;
-            // dd([$oldDbname,$dbname]);
-        //    $oldPath= '/home/u627403332/domains/pos.ngegus.com/public_html/database/database"."_".1.sqlite';
-            $oldPath = database_path($oldDbname.".sqlite");
-            // dd($oldPath);
-        if(File::exists($oldPath))
-            // if (File::exists($path))
-        {
-            $newPath = dirname($oldPath) . '/' . $dbname . ".sqlite";
-            // dd($newPath);
 
-            File::move($oldPath, $newPath);
-        }
+        // $oldDbname = "database_" . $userId;
+        // $oldPath = database_path($oldDbname.".sqlite");
+        // if(File::exists($oldPath))
+        // {
+            // $newPath = dirname($oldPath) . '/' . $dbname . ".sqlite";
+            // File::move($oldPath, $newPath);
+        // }
 
         if (!File::exists($path)) {
                 File::put($path, '');
@@ -101,12 +117,22 @@ class createdbController extends Controller
             }
 
             // Register connection dynamically
+
         Config::set('database.connections.customer_sqlite', [
         'driver' => 'sqlite',
         'database' => $path,
         'prefix' => '',
         'foreign_key_constraints' => true,
         ]);
+
+    // $setdefaultCompanyId = CompanyProfile::on('customer_sqlite')->UpdateOrCreate(
+    //         [
+    //         'userId'=>$userId],
+    //         [
+    //         'company_id'=>$company_id,
+    //         'created_at'=>now(),
+    //         ]);
+
 
 
     // Connect to the new database
@@ -237,10 +263,21 @@ class createdbController extends Controller
             'flaq'=>$Dbcreated->flaq,
 
         ]);
+        $setdefaultCompanyId = CompanyProfile::on('customer_sqlite')->UpdateOrCreate(
+            [
+            'userId'=>$userId],
+            [
+            'company_id'=>$company_id,
+            'created_at'=>now(),
+            ]);
+
         session()->flash('success', 'Database created successfully!');
 
 
         };
+
+
+
 
 
 

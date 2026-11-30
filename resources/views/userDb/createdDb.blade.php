@@ -32,7 +32,14 @@
                 <Button
                     type="button"
                     class="bg-blue-300 rounded-lg p-2 mb-8 hover:shadow-lg hover:shadow-white"
-                    onclick="window.location.href='{{ route('createdDB', ['dbname' => $dbname ?? null]) }}'">
+                    onclick="window.location.href='{{ route('createdDB',
+                        [
+                        'dbname' => $dbname ?? null,
+                        'company_id' => $company_id ?? null,
+                        'status' => $status ?? null,
+
+                        ])
+                     }}'">
                     {{ $status ? "Update Now" : "Create Database - $dbname" }}
 
                 </button>

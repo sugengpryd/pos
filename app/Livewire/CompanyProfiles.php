@@ -59,20 +59,20 @@ class CompanyProfiles extends Component
             //     ]);
 
             $this->cekprofile= CompanyProfile::on('customer_sqlite')->where('userId', $this->UsersId)->exists();
-            // dd($cekprofile);
+            // dd($this->cekprofile);
 
-            if(!$this->cekprofile){
-            $company_id =now()->format('dmY') . random_int(1000, 9999) . '.' . $this->UsersId;
-            $this->companyId = $company_id;
-            }else{
+            if($this->cekprofile){
+            // $company_id =now()->format('dmY') . random_int(1000, 9999) . '.' . $this->UsersId;
+            // $this->companyId = $company_id;
+            // }else{
             $company_id= CompanyProfile::on('customer_sqlite')->where('userId', $this->UsersId)->first();
             $companyId = $company_id->company_id;
             // dd($companyId);
-            $this->companyId = trim($companyId);
-            $this->namaPT = $company_id->namaPT;
-            $this->namaToko = $company_id->namaToko;
-            $this->alamatToko = $company_id->alamattoko;
-            $this->telepon = $company_id->telepon;
+            $this->companyId = trim($companyId) ?? '';
+            $this->namaPT = $company_id->namaPT ?? '';
+            $this->namaToko = $company_id->namaToko ?? '';
+            $this->alamatToko = $company_id->alamattoko ?? '';
+            $this->telepon = $company_id->telepon ?? '' ;
 
 
 

@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::connection('customer_sqlite')->table('menu', function (Blueprint $table) {
-            $table->unique('menu_id');
+        Schema::table('company_profile', function (Blueprint $table) {
+            $table->string('namatoko')
+            ->default('Nama Toko')
+            ->change();
         });
     }
 
@@ -21,8 +23,11 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::connection('customer_sqlite')->table('menu', function (Blueprint $table) {
-            $table->dropUnique(['menu_id']);
+        Schema::table('company_profile', function (Blueprint $table) {
+             $table->string('namaToko')
+                ->default(null)
+                ->change();
+
         });
     }
 };

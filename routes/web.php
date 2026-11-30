@@ -75,7 +75,9 @@ Route::get('/createdDb', [createdbController::class,'create'])
     ->middleware(['auth'])
     ->name('CreatedbPage');
 
-Route::get('/createdDB/{dbname}', [createdbController::class, 'createdDB'])
+// Route::get('/createdDB/{dbname?/compro?/status?}', [createdbController::class, 'createdDB'])
+//     ->name('createdDB');
+Route::get('/createdDB', [createdbController::class, 'createdDB'])
     ->name('createdDB');
 
 

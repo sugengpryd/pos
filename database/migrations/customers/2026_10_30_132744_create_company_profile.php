@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('userId');
             $table->string('company_id')->unique();
             $table->string('namaPT')->nullable();
-            $table->string('namaToko');
-            $table->string('alamattoko')->nullable();
+            $table->string('namaToko')->default("Toko Ku");
+            $table->string('alamattoko')->default("Alamat Toko ku");
             $table->string('telepon')->nullable();
             $table->string('email')->nullable();
-            $table->string('flaq')->nullable();
+            $table->string('flaq')->default('1');
             $table->timestamps();
         });
     }
