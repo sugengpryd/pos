@@ -42,6 +42,7 @@ class createdbController extends Controller
             $dbname = $finddata->db_name;
 
             $company_id = CompanyProfile::where('userId',$dbid)->value('company_id');
+
                 dd($company_id);
 
                 if($company_id === ''){
@@ -55,7 +56,7 @@ class createdbController extends Controller
                 ]);
 
                 $company_id = CompanyProfile::on('customer_sqlite')->where('userId',$dbid)->value('company_id');
-                dd($path,$company_id);
+                // dd($path,$company_id);
                 }
             // dd([$dbname,$company_id]);
             }else{
