@@ -102,12 +102,20 @@
                                     h-[120px] w-[120px] bg-yellow-700
                                     items-center justify-center text-center
                                     p-2 rounded-xl text-xs text-white bg-center bg-cover"
+                                 {{-- class="relative shrink-0
+                                    w-[120px] h-[120px]
+                                    sm:w-[140px] sm:h-[140px]
+                                    rounded-xl overflow-hidden
+                                    bg-yellow-700 bg-center bg-cover
+                                    flex items-center justify-center
+                                    text-center text-xs text-white" --}}
+
                                 >
                                 +
                             </button>
 
                             <span class="w-[140px] px-2 text-center text-xs
-                                   text-black whitespace-normal break-words">
+                                   text-black whitespace-normal break-words bg-white rounded">
                              {{ $menu['description'] }}
                             </span>
 
