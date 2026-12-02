@@ -3,7 +3,7 @@
         <div class=" w-full text-lg text-lime-700 pl-4 text-bold py-4">
             <h3>Transaction History</h3>
         </div>
-        <div class="flex flex-col md:flex-row w-full justify-center items-start gap-2 mb-2 ">
+        <div class="flex flex-col md:flex-row w-full justify-center items-start gap-4 mb-2 ">
 
             <div class="flex flex-col w-25 justify-center items-center">
                 <select
@@ -22,7 +22,7 @@
                 wire:model.live="FilterMenu"
                 class="w-full rounded-xl text-xs"
                 >
-                    <option value="">Filter Menu</option>
+                    <option value="">Filter By Menu</option>
                     @foreach ($menuId as $menu )
                     <option value="{{ $menu }}">{{App\Models\Menu::get_name($menu)}}</option>
                     {{-- <option value="{{ $menu }}">{{$menu}}</option> --}}
@@ -34,7 +34,7 @@
                 <select
                 wire:model.live="FilterCustomer"
                 class="w-full rounded-xl text-xs">
-                    <option value="">Filter Customer</option>
+                    <option value="">Filter By Customer</option>
                     @foreach ($customerId as $customerids )
 
                     <option value="{{ $customerids }}">{{ App\Models\Customer::getCustomer($customerids,Auth::id()) }}</option>
@@ -45,7 +45,7 @@
                 <select
                 wire:model.live="FilterStatus"
                 class="w-full rounded-xl text-xs">
-                    <option value="">Filter Status</option>
+                    <option value="">Filter By Status</option>
                     @foreach ($status as $status )
 
                     <option value="{{ $status }}">{{ $status }}</option>
@@ -53,10 +53,30 @@
                 </select>
             </div>
             <div class="flex flex-col w-25 justify-center items-center">
+                {{-- <div>@dump($Fmonth)</div> --}}
+                <select
+                wire:model.live="FilterMonth"
+                class="w-full rounded-xl text-xs">
+                    <option value="">Filter By Month</option>
+                     @foreach ($Fmonth as $months)
+                        <option value="{{$months->month_year}}">
+                            {{ \Carbon\Carbon::createFromFormat('Y-m', $months->month_year)->format('F Y') }}
+                            {{-- {{ $months->month_year }} --}}
+                        </option>
+                    @endforeach
+                    {{--
+                    @foreach ($Fmonth as $months )
+                    <option value="{{ \Carbon\Carbon::parse($months)->format('Y-m') }}">
+                            {{ \Carbon\Carbon::parse($months)->format('F Y') }}
+                    </option>
+                    @endforeach --}}
+                </select>
+            </div>
+            <div class="flex flex-col w-25 justify-center items-center">
                 <select
                 wire:model.live="FilterDate"
                 class="w-full rounded-xl text-xs">
-                    <option value="">Filter Date</option>
+                    <option value="">Filter By Date</option>
                     @foreach ($created_at as $created_at )
 
                     <option value="{{ $created_at }}">{{ $created_at}}</option>
@@ -75,10 +95,11 @@
 
     </div>
 
-    <div id="printArea" class="w-full p-2 bg-white">
+    <div class="w-full p-2 bg-white">
                 {{-- <div class="flex flex-col min-w-[350px] top-0 md:flex-col h-screen justify-start items-start md:justify-center md:items-center px-2 mt-2 pb-10 overflow-auto"> --}}
-                <div class="flex flex-col h-[600px] px-2 min-w-[350px] top-0 overflow-auto">
-                    <table class="w-full ">
+                <div id="printArea" class=" printArea flex flex-col h-[600px] px-2 min-w-[350px] top-0 overflow-auto">
+                    <div class="printHeader text-lg text-bold">Data Transaksi</div>
+                    <table  class="w-full">
                         <thead class="sticky py-0 top-0 bg-gray-400 z-55">
                           <tr>
                             <th class="sticky top-0 bg-gray-400 py-1 px-4 text-sm">Id</th>
@@ -134,8 +155,8 @@
         </div>
 
     <script>
-        function printDiv(divId) {
-            let printContents = document.getElementById(divId).innerHTML;
+        function printDiv(divid) {
+            let printContents = document.getElementById(divid).innerHTML;
             let originalContents = document.body.innerHTML;
 
             document.body.innerHTML = printContents;

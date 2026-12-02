@@ -48,8 +48,10 @@
                     </a>
                 </div>
 
-                <div class="flex flex-col mb-4 justify-between items-center bg-gray-400 py-4 px-4 rounded-lg hover:shadow-xl hover:underline underline-offset-8 shadow-gray-700" >
-                    <a href="{{ route('companyProfile', ['status' => 1]) }}">
+                <div
+                wire:model="registeruser"
+                class="flex flex-col mb-4 justify-between items-center bg-gray-400 py-4 px-4 rounded-lg hover:shadow-xl hover:underline underline-offset-8 shadow-gray-700" >
+                    <a href="{{ route('registeruser') }}">
                        👉 Create New User
                     </a>
                 </div>

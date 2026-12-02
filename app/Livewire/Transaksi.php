@@ -22,8 +22,8 @@ class Transaksi extends Component
     public $FilterStatus = '';
     public $FilterDate = '';
     public $UsersId='';
-    // public $countBatch_Id='';
-    // public $query = '';
+    public $FilterMonth='';
+    // public $Fmonth = '';
 
 
 
@@ -87,13 +87,17 @@ class Transaksi extends Component
             $query->where('flaq', "=" , $this->FilterStatus);
 
         })
+        ->when($this->FilterMonth, function ($query) {
+            [$year, $month] = explode('-', $this->FilterMonth);
+
+            $query->distinct()->whereYear('created_at', $year)
+                ->whereMonth('created_at', $month);
+        })
         ->when($this->FilterDate, function ($query) {
             // $query->where('created_at', "like" , "%" . $this->FilterDate . "%");
-            $query->whereDate('created_at', $this->FilterDate );
+            $query->distinct('created_at')->whereDate('created_at', $this->FilterDate );
 
         })
-
-
         ->get();
 
         // $countBatch_Id = $transaksi->distinct()->count('batch_id');
@@ -111,22 +115,50 @@ class Transaksi extends Component
             ->when($this->FilterStatus !== null && $this->FilterStatus !== '', function ($q) {
                 $q->where('flaq', $this->FilterStatus);
             })
+            ->when($this->FilterMonth, function ($q) {
+                // $q->whereRaw("strftime('%Y-%m', created_at)");
+                 $q->whereRaw(
+                    "strftime('%Y-%m', created_at) = ?",
+                    [$this->FilterMonth]
+                );
+            })
             ->when($this->FilterDate, function ($q) {
                 $q->whereDate('created_at', $this->FilterDate);
             })
             ->distinct()
             ->count('batch_id');
 
+            // dd($countBatch_Id);
         $total = $transaksi->where('batch_id', '!=','')->sum('total');
         $qty = $transaksi->sum('qty');
 
         // dd($countBatch_Id);
 
-        return view('livewire.transaksi',compact('transaksi','batchId','countBatch_Id','menuId','customerId','total','qty','status','created_at'));
+        $Fmonth = Transaksis::on('customer_sqlite')
+            ->selectRaw("strftime('%Y-%m', created_at) as month_year")
+            ->distinct()
+            ->orderByDesc('month_year')
+            ->get();
+        // $Fmonth= Transaksis::on('customer_sqlite')
+        //     ->select('created_at')->distinct()->get();
+            // dd($Fmonth);
+
+        // return view('livewire.transaksi',compact('transaksi','batchId','countBatch_Id','menuId','customerId','total','qty','status','Fmonth','created_at'));
+        return view('livewire.transaksi',[
+            'transaksi' => $transaksi,
+            'batchId' => $batchId,
+            'countBatch_Id' => $countBatch_Id,
+            'menuId' => $menuId,
+            'customerId' => $customerId,
+            'total' => $total,
+            'qty' => $qty,
+            'status' => $status,
+            'Fmonth' => $Fmonth,
+            'created_at' => $created_at]);
     }
 
-    public function updatedFilterDate(){
-        // dd($this->FilterDate);
+    public function updatedFilterMonth(){
+        // dd($this->FilterMonth);
 
         // $result= Transaksis::whereDate('created_at', "like", "%" . $this->FilterDate)->get();
         // dd($result);

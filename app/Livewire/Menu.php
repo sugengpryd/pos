@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Menu as Menus;
 use App\Models\Produk as Produk;
 use App\Models\Menu_item as menu_item;
+use App\Models\Transaksi as DbTransaksi;
 use App\Models\Uom as Uoms;
 use App\Models\kategori as kategoris;
 use App\Models\Dbcreated as Dbcreated;
@@ -51,6 +52,7 @@ class Menu extends Component
     public $selectedText= '';
     public $sortBy= '';
     public $sortDirection='desc';
+    public $filterFlaq ='1';
 
 
     public function mount()
@@ -92,12 +94,15 @@ class Menu extends Component
     {
         $this->createnewConnection();
         // $menu= Menus::query()
-        $menu=Menus::on('customer_sqlite')
+        $menu=Menus::on('customer_sqlite')->orderBy('kategori')
         ->when($this->filterSearch, function($query){
-        $query
-        ->where('description', 'like', '%' . $this->filterSearch .'%')
+        $query ->where('description', 'like', '%' . $this->filterSearch .'%')
         ->orwhere('kategori', 'like', '%' . $this->filterSearch .'%');
         })
+        ->when($this->filterFlaq!=='', function($query){
+        $query->where('flaq',$this->filterFlaq);
+        })
+
         ->orderBy($this->sortBy,$this->sortDirection)
         ->get();
 
@@ -255,7 +260,7 @@ class Menu extends Component
         $this->reset('menu_image');
     }
     public function resetform(){
-// dd("reset");
+    // dd("reset");
     $this->menuId= '';
     $this->menu_description = '';
     $this->menu_uom = '';
@@ -366,5 +371,31 @@ class Menu extends Component
     public function copyDescriptions(){
         // dd($this->selectedText);
         $this->menu_description = $this->selectedText;
+    }
+    public function deleteMenu($menu_id){
+        $this->createnewConnection();
+
+    // dd($menu_id);
+    $cekTransaksi = DbTransaksi::on('customer_sqlite')->where('menu_id',$menu_id)->first();
+
+        // dd([$menuId, $cekTransaksi]);
+
+    if($cekTransaksi){
+        $this->dispatch('notify', message: 'Menu tidak Dapat dihapus karena sudah ada transaksi...!!', type:'error');
+
+    }else {
+    dd('delete');
+    $menu = Menus::on('customer_sqlite')
+        ->where('menu_id', $this->menuId)
+        ->first();
+
+        if ($menu) {
+            $menu->delete();
+
+                $this->dispatch(
+                    'notify',
+                    message: 'Menu berhasil dihapus!', type:'success');
+            }
+        }
     }
 }

@@ -25,7 +25,7 @@ class Produk extends Component
     public $filterSearch = '';
     public $filterUom = '';
     public $filterPricing = '';
-    public $filterFlaq = '';
+    public $filterFlaq = '1';
     public $showModal ='';
     public $closeShowModal= '';
     public $showDeleteModal ='';
@@ -149,7 +149,8 @@ public function createnewConnection(){
         ->orderBy($this->sortBy, $this->sortDirection)
         ->get();
 
-        // dd($produk);
+        $this->js("console.log(" .$produk .")");
+        // $this->js("console.log(" . json_encode($data) . ")");
         $uom = produks::on('customer_sqlite')->select('uom')->distinct()->get();
         $pricing = produks::on('customer_sqlite')->select('harga')->distinct()->get();
         $master_uom = Uoms::on('customer_sqlite')->get();
@@ -166,7 +167,7 @@ public function createnewConnection(){
     }
      public function updatedFilterFlaq($value){
         // dd($value);
-        // $this->filterFlaq = $value;s
+        $this->filterFlaq = $value;
     }
 
     public function openModal(){

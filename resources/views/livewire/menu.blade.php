@@ -1,16 +1,54 @@
 <div class="py-4 w-full mx-auto min-h-screen">
     <div class="flex flex-row justify-start items-start px-2 ml-[5px] gap-4">
+        {{-- notifikasi --}}
+        <div
+            x-data="{ show: false, message: '',type:'success',timer:null }"
+
+            x-on:notify.window="
+                message = $event.detail.message;
+                type = $event.detail.type || 'success';
+                {{-- bgColor = $event.detail.color ?? 'bg-green-500'; --}}
+                show = true;
+                clearTimeout(timer);
+                timer = setTimeout(() => show = false, 2000);
+                {{-- setTimeout(() => show = false, 2000); --}}
+            "
+            >
+            <div
+                x-show="show"
+                x-transition
+                :class="{
+                    'bg-green-500': type === 'success',
+                    'bg-red-600': type === 'error',
+                    'bg-yellow-500': type === 'warning',
+                    'bg-blue-500': type === 'info'
+                }"
+                class="fixed top-5 right-5 z-[9999] bg-green-500 text-white px-5 py-3 rounded-lg shadow-lg"
+            >
+                <span x-text="message"></span>
+            </div>
+        </div>
         <div class="flex-col w-full justify-between items-center">
             <button
             wire:click="openModal"
             class="text-sm bg-blue-300 w-24 p-2 hover:bg-blue-500 rounded-xl border border-spacing-2 border-blue-400">New Menu</button>
         </div>
         <div class="flex w-full gap-4">
-            <div class="flex flex-row w-full justify-end items-end">
+            <div class="flex flex-row w-full justify-end items-end gap-6 mr-8">
+
                 <input type="text" placeholder="Search Produk or Category"
                     wire:model.live="filterSearch"
-                    class="rounded-xl"
+                    class="rounded-xl text-xs py-2 px-4 w-50"
                     >
+
+                <select
+                    wire:model.live="filterFlaq"
+                    class="border hover:border-blue-400 py-2 px-6 w-50 rounded-xl text-xs"
+                    >
+                    <option value="">Filter Status</option>
+                    <option value="0">Hidden</option>
+                    <option value="1">Show</option>
+                    </select>
             </div>
         </div>
     </div>
@@ -50,13 +88,16 @@
                     <?php
                     $flaq='';
                     ?>
-                    @foreach ($menu as $menus )
+                    @foreach ($menu as $index => $menus )
 
                     <tr class="border-b-black border">
                         <td
-                        wire:model.live="id"
+                        {{-- wire:model.live="id" --}}
                         class=" p-2 text-sm "
-                        >{{ $menus->id }}
+                        {{-- >{{ $menus->id }} --}}
+                        >
+                        {{ $index+1 }}
+
                         </td>
 
                         <td
@@ -106,9 +147,11 @@
                     </td>
                         <td class="p-2 text-sm text-center ">
                             <button
-                                wire:click="editMenu({{ $menus->id }})"
+                                wire:click="editMenu('{{ $menus->id }}')"
                                 class=" rounded-xl py-2  px-4 bg-blue-300">Edit</button>
-                            <button class=" rounded-xl py-2 px-4 bg-red-300">Delete</button>
+                            <button
+                            wire:click="deleteMenu('{{ $menus->menu_id }}')"
+                            class=" rounded-xl py-2 px-4 bg-red-300">Delete</button>
 
                         </td>
 

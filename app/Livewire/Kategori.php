@@ -27,7 +27,7 @@ class Kategori extends Component
     public $kategoriDescription='';
     public $kategoriFlaq='';
     public $filterSearch='';
-    public $filterFlaq = '';
+    public $filterFlaq = '1';
     public $kategori_image='';
     public $UsersId='';
     public $path='';
@@ -71,7 +71,7 @@ class Kategori extends Component
         // $kategories = kategories::where('flaq','1')->get();
         // $kategories = kategories::all();
         $this->createnewConnection();
-        $kategories = kategories::on('customer_sqlite')
+        $kategories = kategories::on('customer_sqlite')->orderBy('description')
             ->when($this->filterSearch, function ($query) {
                 $query->where('description', 'like', '%' . $this->filterSearch . '%');
             })

@@ -59,7 +59,9 @@ Route::get('/pos', App\Livewire\Pos::class)
 Route::get('/kategori', App\Livewire\Kategori::class)
     ->middleware(['auth'])
     ->name('Kategori');
-
+Route::get('/registeruser', App\Livewire\Registeruser::class)
+    ->middleware(['auth'])
+    ->name('registeruser');
 Route::get('strukprint/{batch_id?/customer_id?}', [StrukController::class,'show'])
     ->middleware(['auth'])
     ->name('Strukprint');
