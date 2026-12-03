@@ -133,12 +133,12 @@
                 <?php
                 $flaq='';
                 ?>
-                @foreach ($produk as $produks )
+                @foreach ($produk as $index => $produks )
 
                 <tr class="border border-b-black">
                     <td
                     wire:model.live="id"
-                    class="p-2 text-xs ">{{ $produks->id }}</td>
+                    class="p-2 text-xs ">{{ $index+1 }}</td>
                     <td
                     wire:model.live="description"
                     class="p-2 text-xs ">{{ $produks->description}}</td>
