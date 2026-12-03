@@ -78,6 +78,7 @@
                             </th>
                             <th class="sticky">flaq</th>
                             <th>Created At</th>
+                            <th>Updated At</th>
                         </thead>
                         <tbody>
                             @foreach ($payment as $index => $payments )
@@ -103,6 +104,12 @@
                                 <td class="px-2 py-2 text-center">
                                     {{-- {{ $payments->created_at }} --}}
                                      {{ \Carbon\Carbon::parse($payments->created_at)
+                                    ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                    ->format('d-m-Y H:i:s') }}
+                                </td>
+                                <td class="px-2 py-2 text-center">
+                                    {{-- {{ $payments->created_at }} --}}
+                                     {{ \Carbon\Carbon::parse($payments->updated_at)
                                     ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
                                     ->format('d-m-Y H:i:s') }}
                                 </td>
