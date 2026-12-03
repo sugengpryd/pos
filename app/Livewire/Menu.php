@@ -384,7 +384,7 @@ class Menu extends Component
         $this->dispatch('notify', message: 'Menu tidak Dapat dihapus karena sudah ada transaksi...!!', type:'error');
 
     }else {
-    dd('delete');
+    // dd('delete');
     $menu = Menus::on('customer_sqlite')
         ->where('menu_id', $this->menuId)
         ->first();
