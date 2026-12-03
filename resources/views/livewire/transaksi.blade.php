@@ -85,7 +85,9 @@
             </div>
             <div class="flex flex-col w-20 justify-end items-wrap" >
                     <button
-                    onclick="printDiv('printArea')"
+                     onclick="window.open('{{ route('printTransaksi') }}?data={{ urlencode(json_encode($transaksi)) }}', '_blank')"
+                    {{-- onclick="window.open('{{route('printTransaksi',[$transaksi])}}','_blank')" --}}
+                    {{-- onclick="window.open('{{route('printTransaksi,[$transaksi])}}','_blank')" --}}
                     class="bg-blue-400  p-2 text-sm px-4 rounded-lg shadow-lg shadow-blue-400"
                     >Print
                 </button>

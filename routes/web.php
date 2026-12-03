@@ -5,6 +5,7 @@ use App\Livewire\Produk;
 use App\Http\Controllers\StrukController;
 use App\Http\Controllers\createdbController;
 use App\Http\Controllers\downloadPdfController;
+use App\Http\Controllers\reportController;
 
 
 Route::view('/', 'welcome');
@@ -59,9 +60,11 @@ Route::get('/pos', App\Livewire\Pos::class)
 Route::get('/kategori', App\Livewire\Kategori::class)
     ->middleware(['auth'])
     ->name('Kategori');
+
 Route::get('/registeruser', App\Livewire\Registeruser::class)
     ->middleware(['auth'])
     ->name('registeruser');
+
 Route::get('strukprint/{batch_id?/customer_id?}', [StrukController::class,'show'])
     ->middleware(['auth'])
     ->name('Strukprint');
@@ -94,6 +97,13 @@ Route::get('/settings', App\Livewire\Settings::class)
 Route::get('/downloadpdf', [downloadPdfController::class,'create'])
     ->middleware(['auth'])
     ->name('downloadPdf');
+
+// Route::get('printTransaksi/{transaksi}', [reportController::class,'printTransaksi'])
+//     ->middleware(['auth'])
+//     ->name('printTransaksi');
+
+Route::get('/printTransaksi', [reportController::class, 'printTransaksi'])
+    ->name('printTransaksi');
 
 
 Route::get('/adminpage', App\Livewire\AdminPage::class)
