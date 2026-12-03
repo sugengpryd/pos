@@ -41,7 +41,7 @@
                             {{$transaksi[$index]['batch_id']}}
                         </td>
                         <td class="text-center py-2">
-                            {{App\models\Menu::get_name($transaksi[$index]['menu_id'])}}
+                            {{App\Models\Menu::get_name($transaksi[$index]['menu_id'])}}
                         </td>
                         <td class="text-center py-2">
 
