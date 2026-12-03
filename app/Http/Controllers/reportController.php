@@ -49,7 +49,8 @@ class reportController extends Controller
 
     public function printTransaksi(Request $request){
     $this->createnewConnection();
-    $transaksi=json_decode($request->query('data'), true);
+    // $transaksi=json_decode($request->query('data'), true);
+    $transaksi = json_decode($request->input('data'), true);
     // dd($request);
     return view('report.reportTransaksi',compact('transaksi'));
     }

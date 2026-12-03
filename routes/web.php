@@ -102,7 +102,7 @@ Route::get('/downloadpdf', [downloadPdfController::class,'create'])
 //     ->middleware(['auth'])
 //     ->name('printTransaksi');
 
-Route::get('/printTransaksi', [reportController::class, 'printTransaksi'])
+Route::post('/printTransaksi', [reportController::class, 'printTransaksi'])
     ->name('printTransaksi');
 
 
