@@ -27,7 +27,7 @@
             </div>
         </div>
     @if(isset($status))
-                <div class="w-[600px] flex flex-col justify-center items-center md:mx-auto">
+                <div class="w-[600px] md:mx-auto">
                     <div class="w-full flex justify-center items-center  bg-slate-300 rounded-lg">
                         <form class=" justify-center items-center p-6 md:w-[600px] h-screen">
                             <div class="p-2 text-bold text-2xl underline ">Profile</div>
