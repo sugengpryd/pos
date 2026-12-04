@@ -27,10 +27,10 @@
             </div>
         </div>
     @if(isset($status))
-                <div class="w-full">
-                    <div class="w-full flex justify-center items-center">
-                        <form class=" justify-center items-center p-6 md:w-[600px] bg-slate-300 h-screen">
-                            <div class="p-2 text-bold text-2xl underline">Profile</div>
+                <div class="w-[600px] mx-auto">
+                    <div class="w-full flex justify-center items-center  bg-slate-300 rounded-lg">
+                        <form class=" justify-center items-center p-6 md:w-[600px] h-screen">
+                            <div class="p-2 text-bold text-2xl underline ">Profile</div>
                             <div class="flex flex-col p-2" >
                                 <label for="companyId">Profile Id</label>
                                     <input
