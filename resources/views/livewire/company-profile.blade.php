@@ -29,7 +29,7 @@
     @if(isset($status))
                 <div class="max-w-[400px] md:max-w-[600px] md:mx-auto">
                     <div class="w-full md:mx-auto bg-slate-300 rounded-lg">
-                        <form class=" justify-center items-center p-6 md:w-[600px] h-screen">
+                        <form class=" w-full justify-center items-center p-6 md:w-[600px] h-screen">
                             <div class="p-2 text-bold text-2xl underline bg-slate-300">Profile</div>
                             <div class="flex flex-col p-2" >
                                 <label for="companyId">Profile Id</label>
