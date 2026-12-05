@@ -105,6 +105,9 @@ Route::get('/downloadpdf', [downloadPdfController::class,'create'])
 Route::post('/printTransaksi', [reportController::class, 'printTransaksi'])
     ->name('printTransaksi');
 
+Route::get('/reportingDashboard', App\livewire\ReportDashboard::class)
+    ->name('reportingDashboard');
+
 
 Route::get('/adminpage', App\Livewire\AdminPage::class)
     ->middleware(['auth'])

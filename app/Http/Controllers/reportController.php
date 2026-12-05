@@ -46,6 +46,10 @@ class reportController extends Controller
         DB::purge('customer_sqlite');
         DB::connection('customer_sqlite')->getPdo();
     }
+    public function show(Request $request){
+        return view('livewire.report.dashboard');
+
+    }
 
     public function printTransaksi(Request $request){
     $this->createnewConnection();
