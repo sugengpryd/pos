@@ -87,8 +87,8 @@
                 <div class="w-full flex flex-row flex-wrap py-2 items-start pr-2 gap-2">
 
                     @foreach ($menus as $index => $menu)
-                        <div class="flex flex-col items-center gap-4
-                                     w-[140px] h-[165px] mb-2 px-2 py-2 bg-gray-400 rounded-xl
+                        <div class="flex flex-col items-center
+                                     h-[120px] mt-2 mb-2 px-2 py-2 bg-gray-400 rounded-xl
                                     text-black text-center text-xs shadow-xl hover:shadow-lg hover:shadow-lime-600">
 
                             <button
@@ -99,7 +99,7 @@
                                     {{ Js::from($menu['description']) }}
                                 )"
                                 class="shrink-0
-                                    h-[120px] w-[120px] bg-yellow-700
+                                    h-full w-[120px] bg-yellow-700 mb-2
                                     items-center justify-center text-center
                                     p-2 rounded-xl text-xs text-white bg-center bg-cover"
                                  {{-- class="relative shrink-0
@@ -114,7 +114,7 @@
                                 +
                             </button>
 
-                            <span class="w-[140px] px-2 text-center text-xs
+                            <span class="w-full px-2 text-center text-xs
                                    text-black whitespace-normal break-words bg-white rounded">
                              {{ $menu['description'] }}
                             </span>
