@@ -20,7 +20,7 @@
     </div>
     <div class=" grid w-full h-screen  py-4 px-4 justify-center items-center pb-2 mx-auto ">
             {{-- <div class="flex flex-row justify-between items-center gap-2 mb-4 "> --}}
-            <div class=" w-full grid  grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-2 justify-center items-center">
+            <div class=" w-full grid  grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-6 justify-center items-center">
                 <a href="{{ route('Produk') }}">
 
                 <div class=" w-full text-center flex flex-col flex-wrap py-4 px-2 justify-center items-center hover:shadow-teal-700 bg-slate-400 shadow-xl shadow-teal-400  rounded-xl">
