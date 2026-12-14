@@ -350,8 +350,8 @@
  @endif
 
     @if ($showStokModal)
-        <div class="fixed inset-0 z-50 flex mt-0 justify-center bg-black bg-opacity-100">
-            <div class="bg-white rounded-lg shadow-lg min-w-full px-6 max-sm:mt-10 md:mt-20">
+        <div class="fixed inset-0 z-50 flex mt-0 justify-center top-0 bg-black bg-opacity-100">
+            <div class="bg-white rounded-lg shadow-lg min-w-full px-6 min-sm:mt-10">
                 <h3 class="py-5 text-lg font-semibold text-gray-700">Restok/StokOpname</h3>
                 <div class="w-full h-screen flex flex-col mb-4 justify-start mx-auto">
                     <form enctype="multipart/form-data" class="w-full px-4">
