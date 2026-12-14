@@ -47,7 +47,7 @@ class ReportSales extends Component
         ->table('payment')
         ->select
             ('batch_id',
-            'total',s
+            'total',
             'discount',
             'created_at')
          ->selectraw
