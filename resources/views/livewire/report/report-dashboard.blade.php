@@ -4,7 +4,7 @@
             {{-- <div class ="w-full flex sm:flex-col-2 md:flex-row gap-6 justify-center items-center"> --}}
             <div class ="w-full grid grid-cols-2 md:grid-cols-4 gap-6 justify-center items-center">
 
-                <a href="{{ route('Payment') }}">
+                <a href="{{ route('reportSales') }}">
 
                     <div class="flex flex-col md:flex-col py-4 px-2 justify-center items-center hover:shadow-teal-700 bg-slate-400 shadow-xl shadow-teal-400  rounded-xl">
                         <div class="bg-teal-400  rounded-xl flex flex-row min-w-20 min-h-20 md:w-52 md:h-52 sm:w-32 sm:h-32 ">

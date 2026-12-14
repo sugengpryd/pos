@@ -485,6 +485,7 @@ $stokProduks = DB::connection('customer_sqlite')
         'stok.updated_at'
     )
     ->orderBy('produk.description')
+    ->orderBy('stok.stok_out','Desc')
     ->get();
 
 

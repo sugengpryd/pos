@@ -109,6 +109,11 @@ Route::get('/reportingDashboard', App\Livewire\ReportDashboard::class)
     ->name('reportingDashboard');
 
 
+Route::get('/reportSales', App\Livewire\Report\ReportSales::class)
+    ->name('reportSales');
+
+
+
 Route::get('/adminpage', App\Livewire\AdminPage::class)
     ->middleware(['auth'])
     ->name('adminPage');
@@ -144,6 +149,8 @@ Route::get('/livewire/preview-file/{filename}', function ($filename) {
 
     return response()->file($path);
 })->name('livewire.preview-file');
+
+
 
 // Route::get('/debug-signature', function (Request $request) {
 //     return response()->json([
