@@ -350,14 +350,9 @@
  @endif
 
     @if ($showStokModal)
-        <div class="fixed inset-0 z-50 flex mt-64 items-center justify-center bg-black bg-opacity-50">
+        <div class="fixed inset-0 z-50 flex mt-2 items-center justify-center bg-black bg-opacity-50">
             <div class="bg-white rounded-lg shadow-lg min-w-full p-6">
                 <h3 class="py-5 text-lg font-semibold text-gray-700">Restok/StokOpname</h3>
-                {{-- <p class="text-sm text-gray-700 mb-6"> --}}
-                    {{-- Are you sure you want to delete this expense? This action cannot be undone. --}}
-                {{-- </p> --}}
-
-
                 <div class="w-full h-screen flex flex-col mb-4 justify-start mx-auto">
                     <form enctype="multipart/form-data" class="w-full px-4">
                         <div class="w-full max-h-[600px] mb-4 overflow-auto">
