@@ -350,8 +350,8 @@
  @endif
 
     @if ($showStokModal)
-        <div class="fixed inset-0 z-50 flex mt-20 md:mt-64 items-center justify-center bg-black bg-opacity-50">
-            <div class="bg-white rounded-lg shadow-lg min-w-full p-6 mt-40 md:mt-10">
+        <div class="fixed inset-0 z-50 flex mt-0 items-center justify-center bg-black bg-opacity-100">
+            <div class="bg-white rounded-lg shadow-lg min-w-full px-6 mt-10 md:mt-10">
                 <h3 class="py-5 text-lg font-semibold text-gray-700">Restok/StokOpname</h3>
                 <div class="w-full h-screen flex flex-col mb-4 justify-start mx-auto">
                     <form enctype="multipart/form-data" class="w-full px-4">
@@ -552,7 +552,7 @@
     @endif
 
         @if ($openFormHistory)
-         <div class="fixed inset-0 z-50 flex mt-20 items-center justify-center bg-black bg-opacity-50">
+         <div class="fixed inset-0 z-50 flex mt-0 items-center justify-center bg-black bg-opacity-100">
                 <div class="bg-white rounded-lg shadow-lg min-w-full p-6">
                     <h3 class="py-10 text-lg font-semibold text-gray-700">Catatan Restok/History</h3>
                     {{-- <p class="text-sm text-gray-700 mb-6"> --}}
