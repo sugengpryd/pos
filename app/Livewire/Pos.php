@@ -932,9 +932,11 @@ class Pos extends Component
             // dd($this->menustransaksi);
 
     }
-public function removeItem($index,$item_id)
+public function removeItem($index,$item_id,$transaksiBatchId)
     {
-        // dd($this->menuId);
+        $this->createnewConnection();
+
+        // dd([$this->menuId,$index,$item_id,$transaksiBatchId]);
         // dd([$index,$item_id,$menu_id]);
         //  unset($this->menustransaksi[$index]);
         //  dd([$item_id,$this->menuId]);
@@ -950,6 +952,13 @@ public function removeItem($index,$item_id)
          unset($this->menustransaksi[$index]);
         $this->menustransaksi = array_values($this->menustransaksi);
 
+        $removeTransaksi= dbTransaksi::on('customer_sqlite')
+        ->where('batch_id', $transaksiBatchId)
+        ->where('menu_id',$item_id)
+        ->first();
+        if(!is_null($removeTransaksi)){
+            $removeTransaksi->delete();
+        };
 
 
         $this->calculateTotal();

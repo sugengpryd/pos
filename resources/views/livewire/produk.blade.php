@@ -33,14 +33,21 @@
             <div class="flex flex-1 gap-4">
              <button
             wire:click="openModal"
-            class=" text-xs bg-blue-300 p-2 hover:bg-blue-500 rounded-lg border border-spacing-2 border-blue-400">
+            class=" text-xs bg-blue-300 py-4 px-2 hover:bg-blue-500 rounded-lg border border-spacing-2 border-blue-400">
             New Product
             </button>
                 <button
                 wire:click="openModalImport"
                 wire:model="btnImport"
-                class=" text-xs bg-blue-300 p-2 hover:bg-blue-500 rounded-lg border border-spacing-2 border-blue-400">
+                class=" text-xs bg-red-300 py-4 px-2 hover:bg-red-500 rounded-lg border border-spacing-2 border-blue-400">
                 Import Produk From excel
+                </button>
+
+                <button
+                wire:click="openModalStok"
+                wire:model="btnStok"
+                class=" text-xs bg-green-300 py-2 px-2 hover:bg-green-500 rounded-lg border border-spacing-2 border-blue-400">
+                Stok Produk
                 </button>
             </div>
 
@@ -104,7 +111,17 @@
                             @if($sortBy === 'id')
                                     <span class="ml-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                             @endif
-                    </th>
+                        </th>
+                        <th
+                        wire:click="sortByField('id')"
+                        class="cursor-pointer text-xs sticky top-0 z-50 p-4 text-left">
+                        Produk Id
+                            @if($sortBy === 'id')
+                                    <span class="ml-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                            @endif
+                        </th>
+
+
                         <th
                         wire:click="sortByField('description')"
                         class="cursor-pointer text-xs sticky top-0 z-50 p-4 text-left">
@@ -139,6 +156,10 @@
                     <td
                     wire:model.live="id"
                     class="p-2 text-xs ">{{ $index+1 }}</td>
+                    <td
+                    wire:model.live="produk_id"
+                    class="p-2 text-xs ">{{ $produks->id }}</td>
+
                     <td
                     wire:model.live="description"
                     class="p-2 text-xs ">{{ $produks->description}}</td>
@@ -254,7 +275,7 @@
     {{-- Delete Confirmation Modal --}}
     @if ($showDeleteModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 ">
                 <h3 class="text-lg font-semibold mb-4 text-red-600">Delete Expense</h3>
                 <p class="text-sm text-gray-700 mb-6">
                     Are you sure you want to delete this expense? This action cannot be undone.
@@ -273,7 +294,7 @@
         </div>
     @endif
 
-@if($modalImport)
+ @if($modalImport)
     {{-- <div class="fixed inset-0 z-50 w-full min-h-scrren flex items-center justify-center bg-black bg-opacity-50"> --}}
      <div class="fixed inset-0 z-50 flex items-center min-h-screen justify-center bg-black bg-opacity-50 p-4 overflow-y-auto">
         <div class="bg-white rounded-lg shadow-lg w-full max-w-[700px] p-6 min-h-screen overflow-y-auto">
@@ -326,7 +347,375 @@
             </form>
         </div>
     </div>
-@endif
+ @endif
+
+    @if ($showStokModal)
+        <div class="fixed inset-0 z-50 flex mt-64 items-center justify-center bg-black bg-opacity-50">
+            <div class="bg-white rounded-lg shadow-lg min-w-full p-6">
+                <h3 class="py-5 text-lg font-semibold text-gray-700">Restok/StokOpname</h3>
+                {{-- <p class="text-sm text-gray-700 mb-6"> --}}
+                    {{-- Are you sure you want to delete this expense? This action cannot be undone. --}}
+                {{-- </p> --}}
+
+
+                <div class="w-full h-screen flex flex-col mb-4 justify-start mx-auto">
+                    <form enctype="multipart/form-data" class="w-full px-4">
+                        <div class="w-full max-h-[600px] mb-4 overflow-auto">
+                            <div> Produk:{{ count($stokProduks) }}</div>
+                            <table class="w-full px-4 py-2 border-collapse ">
+                                <thead class=" sticky top-0 z-50  bg-gray-300 w-full px-4 py-2">
+                                <tr>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">id</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Produk Id</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Description</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Last Stok In/ Masuk
+                                        <span class="text-center">
+
+                                        </span>
+                                    </th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Stok Out/ Keluar</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Stok/Tersedia</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-center">Notes/Catatan</th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Created At </th>
+                                    <th class=" sticky z-50 py-4 px-2 text-sm text-left">Updated At </th>
+                                    <th colspan="2" class=" sticky z-50 py-4 px-2 text-sm text-center">Action </th>
+                                    <th></th>
+
+                                </tr>
+                            </thead>
+                                <tbody>
+                                  @foreach ($stokProduks as $index => $produkList )
+
+                                    <tr class="py-4 border-gray-700 border-b">
+                                      <td class=" px-2  py-2 text-left text-xs "> {{ $index+1 }} </td>
+                                      <td class=" px-2  py-2 text-left text-xs "> {{ $produkList->produk_id ?? '' }} </td>
+                                      <td class=" px-2  py-2 text-left text-xs ">
+                                      <input
+                                      type="hidden"
+                                      wire:model.live="stokDescription.{{ $produkList->produk_id }}"
+                                      />
+                                      <span
+                                      class="px-2 py-2 text-xs "
+                                      >
+                                      {{ $produkList->produk_description ?? '' }}
+                                        {{-- <input type="hidden" --}}
+                                        {{-- wire:model="stokDescription.{{ $produkList->id }}" --}}
+                                        {{-- value="{{ $produkList->description }}"> --}}
+                                      </span>
+                                      </td>
+
+                                      <td class=" px-2 py-2">
+
+                                      <input type="text"
+                                       id="inputStok_in-{{ $produkList->produk_id }}"
+                                      @disabled(!($addStok[$produkList->produk_id] ?? false))
+                                       wire:model.live.debounce.300ms="stok_in.{{ $produkList->produk_id }}"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        onkeydown="
+                                            if (
+                                                !/[0-9-]/.test(event.key) &&
+                                                !['Backspace','Delete','Tab','ArrowLeft','ArrowRight','Home','End'].includes(event.key) &&
+                                                !(event.ctrlKey || event.metaKey)
+                                            ) event.preventDefault();
+                                        "
+                                        oninput="
+                                            this.value = this.value.replace(/(?!^)-|[^0-9-]/g, '');
+                                        "
+
+                                        {{-- onkeydown="if (!/[0-9]/.test(event.key) && !['Backspace','Delete','Tab','ArrowLeft','ArrowRight','Home','End'].includes(event.key) && !(event.ctrlKey || event.metaKey)) event.preventDefault();" --}}
+                                        {{-- oninput="this.value = this.value.replace(/[^0-9]/g, '')" --}}
+                                      {{-- oninput="this.value = this.value.replace(/[^0-9]/g, '')" --}}
+                                      {{-- wire:change="hitungqty($produkList->produk_id,$value)" --}}
+                                      class="rounded-lg w-20 px-2 py-2 text-xs"
+                                      >
+                                      </td>
+                                      <td class=" px-2 py-2">
+
+                                      <input type="text"
+                                      disabled
+                                      wire:model.live="stok_out.{{ $produkList->produk_id }}"
+                                      class="rounded-lg w-20 px-2 py-2 text-xs"
+
+                                      >
+                                      </td>
+                                      <td
+                                      class="px-2 text-left"
+                                      >
+                                      <input type="text"
+                                      disabled
+                                      wire:model.live="stok.{{ $produkList->produk_id }}"
+                                      class="rounded-lg text-xs"
+                                      >
+                                        </td>
+                                      <td
+                                      class="px-2  text-center text-xs"
+                                      >
+                                      <input
+                                      wire:model.live="notes.{{ $produkList->produk_id }}"
+                                      class="rounded-lg text-xs"
+                                      {{-- value="{{ $produkList->notes ??'' }}" --}}
+                                      >
+                                      {{-- {{ $produkList->notes ??'' }} --}}
+
+
+                                    </td>
+                                      <td class="px-2  text-left text-xs" >
+                                        {{ \Carbon\Carbon::parse($produkList->created_at)
+                                        ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                        ->format('d-M-Y H:i:s') }}
+                                     </td>
+                                      <td class="px-2  text-left text-xs">
+                                        {{ \Carbon\Carbon::parse($produkList->created_at)
+                                        ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                        ->format('d-M-Y H:i:s') }}
+                                     </td>
+
+
+                                      <td class="p-2  text-left w-10">
+                                      <button
+                                        type="button"
+                                        wire:key="btnAddStok[{{ $produkList->produk_id }}]"
+                                        {{-- wire:click.prevent="saveStok({{ $produkList->produk_id }})" --}}
+                                         {{-- wire:click.prevent="{{ $addStok ? 'saveStok' : 'AddStok' }}({{ $produkList->produk_id }})" --}}
+                                        wire:click="{{ ($addStok[$produkList->produk_id] ?? null) ? 'saveStok' :'addStoks' }}({{ $produkList->produk_id }})"
+                                        wire:loading.attr="disabled"
+                                        wire:target="saveStok({{ $produkList->produk_id }})"
+                                        class="rounded p-2 text-xs {{ ($addStok[$produkList->produk_id] ?? null) != null ? 'bg-red-300' : 'bg-blue-300' }}"
+                                        >
+                                        <span wire:loading.remove wire:target="saveStok({{ $produkList->produk_id }})" class="text-xs">
+                                            {{-- {{ $addStok[$produkList->produk_id] ? 'Save' :'Add Stok'  }} --}}
+                                            {{ ($addStok[$produkList->produk_id] ?? null) ? 'Save' :  'Add Stok'  }}
+                                        </span>
+
+                                        <span
+                                        wire:loading
+                                        wire:target="saveStok({{ $produkList->produk_id }})"
+                                        class="text-xs">
+                                            Processing ...
+                                        </span>
+                                        </button>
+                                       </td>
+
+                                       <td class="px-2  text-left w-10">
+                                        <button
+                                        type="button"
+                                        wire:key="btnHistoryStok-{{ $produkList->produk_id }}"
+                                        wire:click="HistoryStok({{ $produkList->produk_id }})"
+                                        wire:loading.attr="disabled"
+                                        wire:target="HistoryStok({{ $produkList->produk_id }})"
+                                        class="rounded bg-blue-300 p-2 text-xs"
+                                        >
+                                        <span wire:loading.remove wire:target="HistoryStok" class="text-xs">
+                                            History Restok
+                                        </span>
+
+                                        <span wire:loading wire:target="HistoryStok">
+                                            Loading ...
+                                        </span>
+                                        </button>
+                                        </td>
+
+
+
+                                    </tr>
+                                  @endforeach
+
+
+                                </tbody>
+
+                            </table>
+
+
+                        </div>
+
+
+                        {{-- <div class="flex flex-col justify-end gap-2">
+
+                            <button wire:click="closeStokModal"
+                                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded">
+                                Cancel
+                            </button>
+                            <button wire:click="saveStok"
+                                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                                Save
+                            </button>
+                        </div> --}}
+                    </form>
+
+                    <div class=" mx-auto text-center">
+                                <button
+                                wire:click="closeStokModal"
+                                class="bg-lime-300 py-2 px-6 text-xs rounded-lg font-bold"
+                                >
+                                Exit
+                                </button>
+                            </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+        @if ($openFormHistory)
+         <div class="fixed inset-0 z-50 flex mt-20 items-center justify-center bg-black bg-opacity-50">
+                <div class="bg-white rounded-lg shadow-lg min-w-full p-6">
+                    <h3 class="py-10 text-lg font-semibold text-gray-700">Catatan Restok/History</h3>
+                    {{-- <p class="text-sm text-gray-700 mb-6"> --}}
+                        {{-- Are you sure you want to delete this expense? This action cannot be undone. --}}
+                    {{-- </p> --}}
+
+
+                    <div class="w-full h-screen flex flex-col mb-4 justify-start mx-auto">
+                        {{-- <div> {{count($stokHistoris ?? []) }}</div> --}}
+
+                        <form enctype="multipart/form-data" class="w-full px-4">
+                            <div class="w-full max-h-[600px] mb-4 overflow-auto">
+                                <table class="w-full px-4 py-2 border-collapse ">
+                                    <thead class=" sticky top-0 z-50  bg-gray-300 w-full px-4 py-2">
+                                    <tr>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">id</th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">Produk Id</th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">Description</th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">
+                                            Last Stok In/ Masuk
+                                            <input type="hidden"
+                                            wire:model.live='selectedProdukId'
+                                            />
+
+                                        <span class="text-center">
+                                        <br>total:{{ App\Models\Stok::getStokIn($selectedProdukId ?? '0') ?? '0'}}
+
+                                            </span>
+                                        </th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">
+                                            Stok Out/ Keluar
+                                        <span>
+                                            <br>{{ $stokOuts }}
+                                        </span>
+                                        </th>
+
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">
+                                            Stok/Tersedia
+
+                                        <span class="text-center">
+                                        <br>Stok:{{ App\Models\Stok::get_lastStok($selectedProdukId ?? '0') ?? '0'}}
+
+                                            </span>
+                                        </th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-center">Notes/Catatan</th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">Created At </th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">Update At </th>
+                                        <th class=" sticky z-50 py-4 px-2 text-sm text-left">Action </th>
+
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach ($stokHistoris as $index => $produkList )
+
+                                        <tr class="py-4 border-gray-700 border-b">
+                                        <td class=" px-2  py-2 text-left "> {{ $index+1 }} </td>
+                                        <td class=" px-2  py-2 text-left "> {{ $produkList['produk_id'] ?? '' }} </td>
+                                        <td class=" px-2  py-2 text-left ">
+                                        <input
+                                        type="hidden"
+                                        wire:model.live="stokDescription.{{ $produkList['produk_id'] }}"
+                                        />
+                                        <span
+                                        class="px-2 py-2 "
+                                        >
+                                        {{ $produkList['description'] ?? '' }}
+                                            {{-- <input type="hidden" --}}
+                                            {{-- wire:model="stokDescription.{{ $produkList->id }}" --}}
+                                            {{-- value="{{ $produkList->description }}"> --}}
+                                        </span>
+                                        </td>
+
+                                        <td class=" px-2 py-2">
+
+                                        <input type="text"
+                                            disabled
+                                            wire:key="stok_in.{{ $produkList['produk_id'] }}"
+                                            {{-- wire:model.live="stok_in.{{ $produkList['produk_id'] }}" --}}
+                                            {{-- wire:change="hitungqty($produkList->produk_id,$value)" --}}
+                                            class="rounded-lg w-20 px-2 py-2"
+                                            value="{{ $produkList['stok_in'] }}"
+                                        >
+                                        </td>
+                                        <td class=" px-2 py-2">
+
+                                        <input type="text"
+                                        disabled
+                                        wire:model.live="stok_out.{{ $produkList['produk_id']}}"
+                                        class="rounded-lg w-20 px-2 py-2"
+                                        {{-- value="{{ $produkList['stok_out'] }}" --}}
+                                        {{-- value="{{ App\Models\Transaksi::sumQtyOrder($produkList['produk_id'])}}" --}}
+
+                                        >
+                                        </td>
+
+                                            <td
+                                                class="px-2  text-left"
+                                                >
+                                                <input type="text"
+                                                disabled
+                                                wire:key="stok.{{ $produkList['produk_id'] }}"
+                                                {{-- wire:model.live="stok.{{ $produkList['produk_id'] }}" --}}
+                                                class="rounded"
+                                                value="{{ $produkList['stok'] }}"
+                                                >
+                                            </td>
+                                        <td class="px-2  text-center">
+                                            {{ $produkList['notes'] ??'' }}
+                                        </td>
+
+                                        <td class="px-2  text-left" >
+                                            {{ \Carbon\Carbon::parse($produkList['created_at'])
+                                            ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                            ->format('d-M-Y H:i:s') }}
+                                        </td>
+
+                                        <td class="px-2  text-left">
+                                            {{ \Carbon\Carbon::parse($produkList['created_at'])
+                                            ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                            ->format('d-M-Y H:i:s') }}
+
+                                        </td>
+
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+
+                        </form>
+                        <div class="text-center bg-gray-700 z-50">
+                            <button
+                                type="button"
+                                wire:click="exitHistoris()"
+                                wire:target="exitHistoris"
+                                {{-- wire:click="openModalStok" --}}
+                                wire:loading.attr="disabled"
+                                class="rounded-lg bg-green-300 px-4 py-2 z-50"
+                            >
+                                    Exit History
+                            </button>
+                        </div>
+
+
+                    </div>
+
+
+
+
+                </div>
+
+
+            </div>
+        @endif
+
+
 </div>
 
 
@@ -351,6 +740,34 @@ function formatRupiah(el) {
 
     el.value = (split[1] != undefined ? rupiah + ',' + split[1] : rupiah);
 }
+</script>
+<script>
+    document.addEventListener('livewire:init', () => {
+        Livewire.on('stok-debug', (event) => {
+            console.log('Stock History:', event.data);
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+
+    Livewire.on('focus-stok', (event) => {
+
+        setTimeout(() => {
+
+            const input = document.getElementById(
+                'inputStok_in-' + event.produkId
+            );
+
+            input?.focus();
+            input?.select();
+
+        }, 100);
+
+    });
+
+});
 </script>
 
 

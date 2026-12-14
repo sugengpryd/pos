@@ -329,7 +329,7 @@
                                     <td class="text-center py-4">
                                     @if(!$voidMode)
                                     <button
-                                        wire:click="removeItem({{ $index }},'{{ $menu['menu_id'] }}')"
+                                        wire:click="removeItem({{ $index }},'{{ $menu['menu_id']}}','{{ $transaksiBatchId }}')"
                                         class="text-right bg-red-400 py-2 px-2 rounded-xl text-xs"
                                         >
                                             Remove

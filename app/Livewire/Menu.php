@@ -107,7 +107,9 @@ class Menu extends Component
         ->get();
 
         $produk= Produk::on('customer_sqlite')
-        ->where('flaq','!=','0')->orderBy('description')->get();
+        ->where('flaq',1)->orderBy('description')->get();
+
+        // dd($produk);
         $master_uom = Uoms::on('customer_sqlite')->orderBy('oumkode','asc')->get();
         $kategori = kategoris::on('customer_sqlite')->orderby('description')->get();
         // dd($menu);

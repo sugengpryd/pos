@@ -1,1 +1,7 @@
-select transaksi.batch_id,menu_items.menu_id,menu_items.produk_id,menu_items.qty,menu_items.harga as hpp ,transaksi.menu_id,sellingPrice,transaksi.qty,transaksi.total from transaksi, menu_items where transaksi.menu_id = menu_items.menu_id;
+
+
+SELECT DISTINCT menu_items.menu_id,menu_items.description
+FROM menu_items
+LEFT JOIN menu
+    ON menu_items.menu_id = menu.menu_id
+WHERE menu.menu_id IS NULL;

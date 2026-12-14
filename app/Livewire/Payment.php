@@ -21,6 +21,12 @@ class Payment extends Component
     public $searchFilter='';
     public $dateFilter='';
 
+    public function boot()
+    {
+        $this->UsersId = Auth::id();
+
+        $this->createnewConnection();
+    }
     public function mount()
     {
     $this->UsersId = Auth::id();
