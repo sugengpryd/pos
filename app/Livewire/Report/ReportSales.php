@@ -43,16 +43,26 @@ class ReportSales extends Component
         // $netSales= DbPayment::on('customer_sqlite')
         $this->createnewConnection();
 
+        // $netSales = DB::connection('customer_sqlite')
+        // ->table('payment')
+        // ->select
+        //     (
+        //     'total',
+        //     'discount',
+        //     'created_at')
+        //  ->selectraw
+        //     ('(total-discount) as NetSales' )
+        //  ->groupBy('created_at')
+        //  ->get();
+
         $netSales = DB::connection('customer_sqlite')
-        ->table('payment')
-        ->select
-            ('batch_id',
-            'total',
-            'discount',
-            'created_at')
-         ->selectraw
-            ('(total-discount) as NetSales')
-         ->get();
+            ->table('payment')
+            ->selectRaw('count(batch_id) as transaksiCount')
+            ->selectRaw('DATE(created_at) as tanggal')
+            ->selectRaw('SUM(total - discount) as NetSales')
+            ->groupByRaw('DATE(created_at)')
+            ->orderByRaw('DATE(created_at) ASC')
+            ->get();
 
         // dd($netSales);
 
