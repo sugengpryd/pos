@@ -14,7 +14,7 @@ use Livewire\Attributes\Layout;
 class ReportSales extends Component
 {
     public $UsersId='';
-    public $filterSearch='';
+    // public $filterSearch='';
     public $filterDate= '';
     public $filterMonth='';
     public $filterYear;
@@ -65,9 +65,9 @@ class ReportSales extends Component
              ->when($this->filterDate, function ($query) {
             $query->whereDate('created_at', $this->filterDate);
             })
-            ->when($this->filterSearch, function ($query) {
-            $query->where('created_at', 'like', '%' . $this->filterSearch . '%');
-            })
+            // ->when($this->filterSearch, function ($query) {
+            // $query->where('created_at', 'like', '%' . $this->filterSearch . '%');
+            // })
            ->when($this->filterMonth, function ($query) {
                 $query->whereRaw(
                     "strftime('%m', created_at) = ?",

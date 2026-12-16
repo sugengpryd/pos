@@ -3,7 +3,7 @@
         {{-- <div class="w-full text-center py-4 "> --}}
             {{-- <h2 class="font-bold flex flex-col-1">Sales Report</h3> --}}
        {{-- </div> --}}
-           <div class="w-[900px] mx-auto">
+           <div class="flex w-[900px] mx-auto">
                 <div class="w-full flex flex-row justify-between items-center gap-4 mb-2">
 
                     <!-- Left -->
@@ -13,14 +13,14 @@
 
                     <!-- Right -->
                     {{-- <div class="flex max-sm:flex-col max-sm:justify-start max-sm:items-start md:items-between md:justify-end gap-2"> --}}
-                    <div class="flex flex-col md:flex-row w-full justify-start items-start md:justify-end md:items-start gap-2 text-xs mb-2 mr-8">
+                    <div class=" w-full flex flex-col ml-16 md:flex-row justify-star items-start md:justify-end md:items-start gap-2 text-xs mb-2 mr-8">
 
-                        <input
+                        {{-- <input
                             type="text"
                             wire:model.live="filterSearch"
                             class="rounded-lg"
                             placeholder="Search..."
-                        >
+                        > --}}
 
                         <input
                             type="date"
