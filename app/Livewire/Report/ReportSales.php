@@ -14,6 +14,11 @@ use Livewire\Attributes\Layout;
 class ReportSales extends Component
 {
     public $UsersId='';
+    public $filterSearch='';
+    public $filterDate= '';
+    public $filterMonth='';
+    public $filterYear;
+
 
     public function mount() {
         $this->UsersId = Auth::id();
@@ -57,17 +62,39 @@ class ReportSales extends Component
 
         $netSales = DB::connection('customer_sqlite')
             ->table('payment')
+             ->when($this->filterDate, function ($query) {
+            $query->whereDate('created_at', $this->filterDate);
+            })
+            ->when($this->filterSearch, function ($query) {
+            $query->where('created_at', 'like', '%' . $this->filterSearch . '%');
+            })
+           ->when($this->filterMonth, function ($query) {
+                $query->whereRaw(
+                    "strftime('%m', created_at) = ?",
+                    [$this->filterMonth]
+                );
+            })
+            ->when($this->filterYear, function ($query) {
+                $query->whereRaw(
+                    "strftime('%Y', created_at) = ?",
+                    [$this->filterYear]
+                );
+            })
             ->selectRaw('count(batch_id) as transaksiCount')
             ->selectRaw('DATE(created_at) as tanggal')
             ->selectRaw('SUM(total - discount) as NetSales')
             ->groupByRaw('DATE(created_at)')
             ->orderByRaw('DATE(created_at) ASC')
+
             ->get();
 
-        // dd($netSales);
+            $totalNetSales= $netSales->sum('NetSales');
+            $totaltransaksiCount = $netSales->sum('transaksiCount');
+
+        // dd($totaltransaksiCount);
 
 
 
-        return view('livewire.report.report-sales',compact('netSales'));
+        return view('livewire.report.report-sales',compact('netSales','totalNetSales','totaltransaksiCount'));
     }
 }
