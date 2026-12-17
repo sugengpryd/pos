@@ -184,6 +184,7 @@
                     wire:model="menuId"
                     x-on:dblclick="$wire.getRandomId()"
                     type="text"
+                    required
                     placeholder="Click here to get Menu Id"
                     class="w-full text-xs rounded-xl p-2 {{ $editMode ? 'bg-gray-200' : '' }}"
                      @disabled($menuId != '')

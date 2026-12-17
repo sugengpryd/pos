@@ -46,12 +46,12 @@ class Menu extends Model
         );
     }
     static function get_name($value){
-        // dd($value);
+        dd($value);
 
         $name = menu::on('customer_sqlite')->select('menu_id','description')->where('menu_id','=',$value)->pluck('description');
         // $name = menu::all();
 
-        return $name[0];
+        return $name[0] ?? '';
 
     }
     static function get_image($value){
