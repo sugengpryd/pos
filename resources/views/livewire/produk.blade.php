@@ -456,14 +456,26 @@
 
                                     </td>
                                       <td class="px-2  text-left text-xs" >
-                                        {{ \Carbon\Carbon::parse($produkList->created_at)
-                                        ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
-                                        ->format('d-M-Y H:i:s') }}
+
+                                        <input
+                                        type="hidden"
+                                        wire:model.live="created_at.{{ $produkList->produk_id }}"
+                                        >
+                                            {{ \Carbon\Carbon::parse($created_at[$produkList->produk_id])
+                                            ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
+                                            ->format('d-M-Y H:i:s') }}
+
                                      </td>
                                       <td class="px-2  text-left text-xs">
-                                        {{ \Carbon\Carbon::parse($produkList->created_at)
+                                        <input
+                                        type="hidden"
+                                        wire:model.live="updated_at.{{ $produkList->produk_id }}"
+                                        >
+
+                                        {{ \Carbon\Carbon::parse($updated_at[$produkList->produk_id])
                                         ->timezone(auth()->user()->timezone ?? 'Asia/Jakarta')
                                         ->format('d-M-Y H:i:s') }}
+                                        </div>
                                      </td>
 
 

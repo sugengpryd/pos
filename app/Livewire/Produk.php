@@ -66,6 +66,8 @@ class Produk extends Component
     // public $stokProduks=[];
     public $stokHistoris=[];
     public $dbconnection='';
+    public $created_at =[];
+    public $updated_at= [];
 
     use WithFileUploads;
 
@@ -170,6 +172,7 @@ class Produk extends Component
         //     'created_at'=> now(),
         //     'updated_at'=> now(),
         // ]);
+        $Setdate =now();
 
         $SaveStok = DbStok::on('customer_sqlite')->create([
             'produk_id' => $produkId,
@@ -178,14 +181,17 @@ class Produk extends Component
             'stok_out' => $stokKeluar,
             'stok'=>$stok,
             'notes'=>$notes,
-            'created_at'=> now(),
-            'updated_at'=> now(),
+            'created_at'=> $Setdate,
+            'updated_at'=> $Setdate,
 
         ]);
 
         // }
         $this->showStokModal=true;
         $this->addStok[$produkId] = false;
+        $this->created_at[$produkId] = $Setdate;
+        $this->updated_at[$produkId] = $Setdate;
+
 
 
 
@@ -363,16 +369,27 @@ public function recalculate(){
         ->latest('created_at')
         ->first();
 
+       $getUpdated = DbStok::on('customer_sqlite')->where('produk_id', $produk->id)->latest('updated_at')->first();
+       $getCreated = DbStok::on('customer_sqlite')->where('produk_id', $produk->id)->latest('created_at')->first();
+
+    //    dd([$getUpdated,$getcreated]);
+
         // dd($Totalstok);
         $this->stok_in[$produk->id] = $Totalstok->stok_in ?? '0';
 
         $this->stok[$produk->id] = (integer)$sumStok_in - (integer)$this->stok_out[$produk->id];
 
+        $this->created_at[$produk->id]=$getCreated->created_at;
+
+        $this->updated_at[$produk->id]=$getUpdated->updated_at;
+
+        // $getdate= DbStok::on('customer_sqlite')->where('produk_id','13')->latest('created_at')->value('created_at');
+
 
         }
 
 
-    // dd($this->stokDescription);
+    //  dd($getdate);
 
         // dd( $this->stokproduk);
 
@@ -452,7 +469,7 @@ public function createnewConnection(){
     $latestStok = DB::connection('customer_sqlite')
     ->table('stok')
     ->select(
-        'produk_id',
+        'produk_id','created_at','updated_at',
         DB::raw('MAX(id) as latest_id')
     )
     ->groupBy('produk_id');
@@ -510,6 +527,7 @@ $stokProduks = DB::connection('customer_sqlite')
 
     //  $this->stokHistory = $stokHistory;
     // dd($stokProduks);
+    // dd($latestStok);
 
         // dd($produk,$pricing,$master_uom,$stokProduks,$this->stokHistory);
         // dd($stokHistoris);
