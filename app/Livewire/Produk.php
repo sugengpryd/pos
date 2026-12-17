@@ -379,9 +379,9 @@ public function recalculate(){
 
         $this->stok[$produk->id] = (integer)$sumStok_in - (integer)$this->stok_out[$produk->id];
 
-        $this->created_at[$produk->id]=$getCreated->created_at;
+        $this->created_at[$produk->id]=$getCreated->created_at ?? '' ;
 
-        $this->updated_at[$produk->id]=$getUpdated->updated_at;
+        $this->updated_at[$produk->id]=$getUpdated->updated_at ?? '';
 
         // $getdate= DbStok::on('customer_sqlite')->where('produk_id','13')->latest('created_at')->value('created_at');
 
