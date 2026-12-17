@@ -46,7 +46,7 @@ class Menu extends Model
         );
     }
     static function get_name($value){
-        dd($value);
+        // dd($value);
 
         $name = menu::on('customer_sqlite')->select('menu_id','description')->where('menu_id','=',$value)->pluck('description');
         // $name = menu::all();
@@ -59,6 +59,6 @@ class Menu extends Model
 
     $image= menu::on('customer_sqlite')->select('image')->where('menu_id','=',$value)->pluck('image');
     // dd($image);
-    return $image[0];
+    return $image[0] ?? '';
     }
 }
