@@ -73,7 +73,7 @@ class Produk extends Component
 
     function openModalStok(){
          $this->createnewConnection();
-
+        //  $this->recalculate();
         // dd("open");
         $this->showStokModal=true;
 
@@ -138,11 +138,14 @@ class Produk extends Component
 
         $exist = $this->stok_in[$produkId] ?? '';
 
+
+
         if (trim((string) $exist) === '') {
-            $this->dispatch(
+
+        $this->dispatch(
                 'notify',
                 type: 'warning',
-                message: 'Masukin jumlah stok Masuk!'
+                message: 'Jumlah stok Masuk tidak boleh kosong!'
             );
 
             $this->dispatch('focus-stok', produkId: $produkId);
@@ -161,17 +164,17 @@ class Produk extends Component
         $notes = $this->notes[$produkId] ?? '';
         $stok = $this->stok[$produkId] ?? '';
 
-        // dd($this->stok[$produkId]);
+        // dd([$produkId,$stokMasuk]);
 
-        //      dd([
-        //     'produk_id' => $produkId,
-        //     'description' => $stokDescription,
-        //     'stok_in' => $stokMasuk,
-        //     'stok_out' => $stokKeluar,
-        //     'stok'=>$stok,
-        //     'created_at'=> now(),
-        //     'updated_at'=> now(),
-        // ]);
+            //  dd([
+            // 'produk_id' => $produkId,
+            // 'description' => $stokDescription,
+            // 'stok_in' => $stokMasuk,
+            // 'stok_out' => $stokKeluar,
+            // 'stok'=>$stok,
+            // 'created_at'=> now(),
+            // 'updated_at'=> now(),
+            // ]);
         $Setdate =now();
 
         $SaveStok = DbStok::on('customer_sqlite')->create([
@@ -187,11 +190,19 @@ class Produk extends Component
         ]);
 
         // }
-        $this->showStokModal=true;
-        $this->addStok[$produkId] = false;
-        $this->created_at[$produkId] = $Setdate;
-        $this->updated_at[$produkId] = $Setdate;
+            if($SaveStok){
 
+                $this->showStokModal=true;
+                $this->addStok[$produkId] = false;
+                $this->created_at[$produkId] = $Setdate;
+                $this->updated_at[$produkId] = $Setdate;
+
+                $this->dispatch('notify',
+                    message: "Saved Successfully",
+                    type:'success',
+                );
+
+            }
 
 
 
@@ -378,6 +389,7 @@ public function recalculate(){
         $this->stok_in[$produk->id] = $Totalstok->stok_in ?? '0';
 
         $this->stok[$produk->id] = (integer)$sumStok_in - (integer)$this->stok_out[$produk->id];
+        // $this->stok[$produk->id] = $sumStok_in - $this->stok_out[$produk->id];
 
         $this->created_at[$produk->id]=$getCreated->created_at ?? '' ;
 

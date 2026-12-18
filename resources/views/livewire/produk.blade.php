@@ -18,7 +18,7 @@
                     x-show="show"
                     x-transition
                     x-cloak
-                    class="fixed top-5 right-5 z-50 rounded-lg px-4 py-3 text-white shadow-lg"
+                    class="fixed top-5 right-5 z-[9999] rounded-lg px-4 py-3 text-white shadow-lg"
                     :class="type === 'success' ? 'bg-green-600' : 'bg-red-600'"
                 >
                     <span x-text="message"></span>
@@ -414,9 +414,14 @@
                                                 !(event.ctrlKey || event.metaKey)
                                             ) event.preventDefault();
                                         "
-                                        oninput="
-                                            this.value = this.value.replace(/(?!^)-|[^0-9-]/g, '');
+                                         oninput="
+                                            this.value = this.value
+                                                .replace(/[^0-9-]/g, '')
+                                                .replace(/(?!^)-/g, '');
                                         "
+                                        {{-- oninput="
+                                            this.value = this.value.replace(/(?!^)-|[^0-9-]/g, '');
+                                        " --}}
 
                                         {{-- onkeydown="if (!/[0-9]/.test(event.key) && !['Backspace','Delete','Tab','ArrowLeft','ArrowRight','Home','End'].includes(event.key) && !(event.ctrlKey || event.metaKey)) event.preventDefault();" --}}
                                         {{-- oninput="this.value = this.value.replace(/[^0-9]/g, '')" --}}

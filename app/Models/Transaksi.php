@@ -52,17 +52,38 @@ class Transaksi extends Model
     }
     static function sumQtyOrder($produk_id){
         // dd($produk_id);
-        $getmenuId = DbMenuitem::on('customer_sqlite')->where('produk_id',$produk_id)->value('menu_id');
-        $sumQty = DbMenuitem::on('customer_sqlite')->where('produk_id',$produk_id)->value('qty');
-        // dd($sumQty);
-        // $countMenuId = DbTransaksi::where('menu_id',$getmenuId)->count();
-        $countMenuId = DbTransaksi::on('customer_sqlite')->where('menu_id', $getmenuId)
-        ->sum('qty') ?? '0';
+        // $produk_id ='29';
+        // $getmenuId = DbMenuitem::on('customer_sqlite')->where('produk_id',$produk_id)->value('menu_id');
+        // $sumQty = DbMenuitem::on('customer_sqlite')->where('produk_id',$produk_id)->value('qty');
 
-        $totalitemqty = ($countMenuId * (integer)$sumQty);
+        // $countMenuId = DbTransaksi::on('customer_sqlite')->where('menu_id', $getmenuId)
+        // ->sum('qty') ?? '0';
+
+        // $totalitemqty = ($countMenuId * (integer)$sumQty);
 
         // logger()->info("ini" . "produk-". $produk_id . "menu_id-" . $getmenuId . "countqty-" . $countMenuId);
-        return $totalitemqty;
+        // dd([$getmenuId,$sumQty,$countMenuId,$totalitemqty]);
+
+        $totalqty = 0;
+        $totalitemqty = DbTransaksi::on('customer_sqlite')
+            ->join('menu_items', 'transaksi.menu_id', '=', 'menu_items.menu_id')
+            ->where('menu_items.produk_id', $produk_id)
+            // ->select('transaksi.menu_id')
+            ->selectRaw('SUM(transaksi.qty) AS tqty')
+            // ->groupBy('transaksi.menu_id')
+            ->groupBy('menu_items.menu_id')
+            ->get();
+
+
+            foreach($totalitemqty as $index => $qty){
+                $totalqty += $qty->tqty;
+            }
+
+
+            // dd($totalqty);
+
+
+        return $totalqty ?? '';
 
 
 
@@ -78,6 +99,8 @@ class Transaksi extends Model
         ->sum('qty') ?? '0';
 
         $totalitemqty = ($countMenuId * $sumQty);
+
+        dd(totalitemqty);
 
         // logger()->info("ini" . "produk-". $produk_id . "menu_id-" . $getmenuId . "countqty-" . $countMenuId);
         return $totalitemqty;
