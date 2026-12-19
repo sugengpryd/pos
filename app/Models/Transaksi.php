@@ -68,22 +68,34 @@ class Transaksi extends Model
         $totalitemqty = DbTransaksi::on('customer_sqlite')
             ->join('menu_items', 'transaksi.menu_id', '=', 'menu_items.menu_id')
             ->where('menu_items.produk_id', $produk_id)
-            // ->select('transaksi.menu_id')
+            ->select('menu_items.description')
+            ->select('menu_items.qty AS produkQty')
             ->selectRaw('SUM(transaksi.qty) AS tqty')
+            // ->selectRaw('SUM(menu_items.qty) AS produkQty')
             // ->groupBy('transaksi.menu_id')
             ->groupBy('menu_items.menu_id')
             ->get();
 
+            // dd($totalitemqty);
+
 
             foreach($totalitemqty as $index => $qty){
-                $totalqty += $qty->tqty;
+            $totals=0;
+            $totalqty += $qty->tqty;
+            $totals= $totalqty * $totalitemqty[0]['produkQty'];
+            // logger("ini__" .  $totalitemqty[$index]->description . $totalqty . "__" . $totalitemqty[$index]->produkQty);
+
+
+
             }
 
+            // $totals= $totalqty * $totalitemqty[0]['produkQty'];
 
-            // dd($totalqty);
+            // logger("ini__" . $totalqty . "__" .$totalitemqty[0]->produkQty);
+            // dd($totals);
 
 
-        return $totalqty ?? '';
+        return $totals ?? '';
 
 
 
